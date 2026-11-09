@@ -49,6 +49,7 @@ namespace Monet5379
         protected void Awake()
         {
             EnsureTextMeshProAssigned();
+            EnsureRaycastTargetDisabled();
             _contentBinding.TryCaptureTmpTextWhenNoStringKey(_textMeshPro);
 
             if (_textMeshPro != null)

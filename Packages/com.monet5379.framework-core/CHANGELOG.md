@@ -4,6 +4,18 @@
 
 ## [Unreleased]
 
+## [0.3.7] - 2026-11-09
+
+### Changed
+
+- `UILocalizedText` — Awake·AutoSetting에서 TMP `raycastTarget`을 끈다
+- `XBehaviour.SetGameObjectName` — 메서드는 항상 존재하고, 이름 변경은 에디터에서만 수행한다
+- `XBehaviour` Auto* 훅 주석 — 해당 클래스 범위만 다루고 하위 Auto를 연쇄 호출하지 않음을 명시
+
+### Notes
+
+- Git URL pin: `https://github.com/monet5379/unity-framework-core.git?path=/Packages/com.monet5379.framework-core#v0.3.7`
+
 ## [0.3.6] - 2026-11-06
 
 ### Changed

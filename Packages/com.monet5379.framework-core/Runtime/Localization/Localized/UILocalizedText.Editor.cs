@@ -18,6 +18,14 @@ namespace Monet5379
             }
         }
 
+        private void EnsureRaycastTargetDisabled()
+        {
+            if (_textMeshPro != null && _textMeshPro.raycastTarget)
+            {
+                _textMeshPro.raycastTarget = false;
+            }
+        }
+
         private void OnValidate()
         {
             string hierarchyPath = this.GetHierarchyPath();
@@ -28,6 +36,9 @@ namespace Monet5379
         public override void AutoSetting()
         {
             base.AutoSetting();
+
+            EnsureTextMeshProAssigned();
+            EnsureRaycastTargetDisabled();
 
             Content.AutoSettingStringKey();
             Font.AutoSetting();
