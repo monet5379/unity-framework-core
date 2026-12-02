@@ -88,11 +88,18 @@ https://github.com/monet5379/unity-framework-core.git?path=/Packages/com.monet53
 ## 실제 사용처
 
 [unity-framework](https://github.com/monet5379/unity-framework)는 이 패키지를 쓰는 게임 베이스 프로젝트입니다. 부트 씬, Addressables, 세이브, 디버그 GUI를 포함합니다.
-## 버전 관리 · 문서
+## 사용할 때 주의할 점
 
-- [SemVer](https://semver.org/)와 git 태그로 배포하고, 변경 사항은 [CHANGELOG](Packages/com.monet5379.framework-core/CHANGELOG.md)에 기록합니다.
-- 모듈별 설계 문서: [Inspector](docs/architecture/Architecture_Inspector.md) · [Event](docs/architecture/Architecture_Event.md) · [Localization](docs/architecture/Architecture_Localization.md) · [Utility](docs/architecture/Architecture_Utility.md)
-- 어떤 코드를 코어로 옮기는지에 대한 기준: [CorePromotion](docs/CorePromotion.md)
+- **Inspector 일괄 적용:** 전용 `CustomEditor`가 없는 모든 `MonoBehaviour` · `ScriptableObject`에 이 인스펙터가 적용됩니다. 전용 에디터가 있는 타입에서 attribute를 쓰려면 `FrameworkInspectorBase`를 상속하거나 `ButtonDrawer.Append`를 호출하세요.
+- **`[Button]`:** 에디터에서만 호출됩니다. 코루틴 메서드는 비활성화되고, 파라미터가 있으면 모두 기본값이 있어야 합니다. 호출은 Undo에 기록됩니다.
+- **`ReadOnly` 이름 충돌:** `Monet5379.ReadOnlyAttribute`와 `UnityEngine.ReadOnlyAttribute`를 한 파일에서 섞어 쓰지 마세요.
+- **로컬라이즈 등록 시점:** `ILocalizationSource`는 `BeforeSceneLoad`에 등록해야 첫 씬의 `UILocalizedText`가 텍스트를 받습니다. 등록 전에는 아무 동작도 하지 않습니다.
+- **`LanguageNames` 순서:** int로 저장되므로 기존 항목의 순서를 바꾸지 마세요.
+- **fork 사본 정리:** 타이틀에 이 패키지와 같은 코드의 사본이 남아 있으면 GUID가 충돌합니다. pin 전에 사본을 지우세요.
+
+## 버전 관리
+
+[SemVer](https://semver.org/)와 git 태그로 배포하고, 변경 사항은 [CHANGELOG](Packages/com.monet5379.framework-core/CHANGELOG.md)에 기록합니다.
 
 ## 알려진 제한
 

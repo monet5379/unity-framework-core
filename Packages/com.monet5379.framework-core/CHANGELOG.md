@@ -4,6 +4,10 @@
 
 ## [Unreleased]
 
+### Removed
+
+- repo `docs/` (Architecture · CorePromotion) — 설계 요약은 repo README, 변경 규칙은 AGENTS.md로 옮겼다
+
 ## [0.3.7] - 2026-11-09
 
 ### Changed
@@ -94,7 +98,6 @@
 
 - `Monet5379.Core.Localization` — `LanguageNames` · `ILocalizationSource` · `LocalizationContext` · `LocalizationLogTags` · `UILocalizedText` · binding · `LocalizedTextStyleTable` · `[StringTableKey]`
 - `Monet5379.Core.Localization.Editor` — `StringTableKeyDrawer` · catalog (기본 `StringUI.json` · `StringDialogue.json` 경로)
-- [Architecture_Localization.md](../../docs/architecture/Architecture_Localization.md)
 
 ### Notes
 
@@ -106,7 +109,6 @@
 ### Added
 
 - `Monet5379.Core.Event` — `GlobalCallback` · `GlobalEventBus<TKey>` · `GlobalEventBusRegistry` · `CoreEventLogTags`
-- [Architecture_Event.md](../../docs/architecture/Architecture_Event.md)
 
 ### Notes
 

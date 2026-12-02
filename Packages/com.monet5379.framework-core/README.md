@@ -45,7 +45,7 @@ https://github.com/monet5379/unity-framework-core.git?path=/Packages/com.monet53
 | `Monet5379.Core.Inspector.Editor` | 에디터 전용 Inspector 확장 (보통 게임 Editor asmdef) |
 | `Monet5379.Core.Localization.Editor` | `[StringTableKey]` drawer (JSON 키 catalog) |
 
-로컬 TMP를 쓰는 타이틀은 Framework에서 `ILocalizationSource` 구현(예: `GameLocalizationSource`)을 **`BeforeSceneLoad`**에 `LocalizationContext.Register`한다. 계약은 [Architecture_Localization.md](../../docs/architecture/Architecture_Localization.md).
+로컬 TMP를 쓰는 타이틀은 Framework에서 `ILocalizationSource` 구현(예: `GameLocalizationSource`)을 **`BeforeSceneLoad`**에 `LocalizationContext.Register`한다.
 
 ## StringTableKey JSON 경로 (Editor)
 
@@ -61,12 +61,3 @@ AssetsLayout 관례와 맞춘다. 경로 설정 API는 제공하지 않는다.
 - 네임스페이스: 런타임 `Monet5379`, 에디터 `Monet5379.Inspectors` / `Monet5379.Inspectors.Internal`.
 - **Utility는 장르 중립만** — 타이틀 JSON·Addressables 로더·게임 enum(`GlobalEventType`)은 패키지에 두지 않는다. **`LanguageNames`만** 스튜디오 고정 목록으로 패키지에 둔다.
 - **DOTween·TMP 결합 Utility** (`UITextEx` 등)는 베이스 프레임워크에 남는다.
-
-상세 Architecture: repo `docs/architecture/` (Inspector · Utility · Event · Localization).
-
-| 문서 | 내용 |
-|------|------|
-| [Architecture_Inspector.md](../../docs/architecture/Architecture_Inspector.md) | attribute · catch-all Editor |
-| [Architecture_Utility.md](../../docs/architecture/Architecture_Utility.md) | 장르 중립 Utility |
-| [Architecture_Event.md](../../docs/architecture/Architecture_Event.md) | `GlobalEventBus<TKey>` · Reset 레지스트리 |
-| [Architecture_Localization.md](../../docs/architecture/Architecture_Localization.md) | `ILocalizationSource` · `UILocalizedText` · binding |
