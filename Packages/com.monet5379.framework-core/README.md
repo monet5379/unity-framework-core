@@ -17,7 +17,7 @@
 **Window → Package Manager → + → Install package from git URL**
 
 ```text
-https://github.com/monet5379/unity-framework-core.git?path=/Packages/com.monet5379.framework-core#v0.3.7
+https://github.com/monet5379/unity-framework-core.git?path=/Packages/com.monet5379.framework-core#v0.3.8
 ```
 
 태그 push 전에는 `#main` 또는 커밋 SHA를 사용한다.
@@ -46,6 +46,15 @@ https://github.com/monet5379/unity-framework-core.git?path=/Packages/com.monet53
 | `Monet5379.Core.Localization.Editor` | `[StringTableKey]` drawer (JSON 키 catalog) |
 
 로컬 TMP를 쓰는 타이틀은 Framework에서 `ILocalizationSource` 구현(예: `GameLocalizationSource`)을 **`BeforeSceneLoad`**에 `LocalizationContext.Register`한다.
+
+## 텍스트 역할
+
+`UILocalizedText`의 Typography에서 `UseRole`을 켜고 `Role`(`Display` · `Title` · `Heading` · `Body` · `Button` · `Caption` · `Badge`)을 고르면, `ILocalizationSource.StyleTable`(`LocalizedTextStyleTable`)의 역할 정의에서 크기·`FontStyles`·줄 간격·자간을 가져와 적용한다.
+
+- 역할 정의는 테이블 하나에 모은다. 정의를 바꾸면 다음 `ApplyTypography` · 언어 갱신 때 반영된다. 런타임 변경은 `SetRoleStyle`을 쓴다.
+- `UseRole`이 켜져 있고 정의가 있으면 기존 `TextUsage`보다 우선한다. `OverrideFontSize` · `CustomAdditionalFontSize`는 역할 크기 위에 그대로 적용된다.
+- `UseRole`이 꺼져 있거나 테이블에 그 역할 정의가 없으면 기존 `TextUsage` 동작을 따르고, 줄 간격·자간은 건드리지 않는다.
+- 역할 enum은 int로 직렬화한다. 값을 바꾸거나 재사용하지 않는다.
 
 ## StringTableKey JSON 경로 (Editor)
 

@@ -13,6 +13,11 @@ namespace Monet5379
 
         public int CustomAdditionalFontSize;
 
+        /// <summary>켜면 <see cref="Role"/> 정의가 <see cref="TextUsage"/>보다 우선한다. 끄면 줄 간격·자간을 건드리지 않는다.</summary>
+        public bool UseRole;
+
+        public LocalizedTextRole Role;
+
         public void Apply(TextMeshProUGUI text, float defaultFontSize, float customFontSizeOverride, Component owner)
         {
             if (text == null)
@@ -25,7 +30,20 @@ namespace Monet5379
 
             ILocalizationSource source = LocalizationContext.Source;
             LocalizedTextStyleTable table = source?.StyleTable;
-            if (table != null
+            if (UseRole
+                && table != null
+                && table.TryGetRoleStyle(Role, out LocalizedTextRoleStyle roleStyle))
+            {
+                fontStyle = roleStyle.FontStyle;
+                if (roleStyle.FontSize > 0f)
+                {
+                    fontSize = roleStyle.FontSize;
+                }
+
+                text.lineSpacing = roleStyle.LineSpacing;
+                text.characterSpacing = roleStyle.CharacterSpacing;
+            }
+            else if (table != null
                 && TextUsage != LocalizedTextUsage.None
                 && table.TryGetStyle(TextUsage, out LocalizedTextStyleEntry entry))
             {
@@ -63,8 +81,8 @@ namespace Monet5379
 
                 GameLog.Info(
                     LocalizationLogTags.Font,
-                    "LocalizedText 스타일 적용: usage={0}, size={1}, {2}",
-                    TextUsage,
+                    "LocalizedText 스타일 적용: {0}, size={1}, {2}",
+                    UseRole ? "role=" + Role : "usage=" + TextUsage,
                     text.fontSize,
                     owner.GetHierarchyPath());
             }

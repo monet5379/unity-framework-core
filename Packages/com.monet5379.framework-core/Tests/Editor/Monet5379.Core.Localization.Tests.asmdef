@@ -1,0 +1,26 @@
+{
+    "name": "Monet5379.Core.Localization.Tests",
+    "rootNamespace": "Monet5379",
+    "references": [
+        "Monet5379.Core.Localization",
+        "Monet5379.Core.Utility",
+        "Unity.TextMeshPro",
+        "TmpFontPipeline.Runtime"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false,
+    "optionalUnityReferences": [
+        "TestAssemblies"
+    ]
+}

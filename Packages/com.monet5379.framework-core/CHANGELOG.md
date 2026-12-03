@@ -4,9 +4,22 @@
 
 ## [Unreleased]
 
+## [0.3.8] - 2026-12-03
+
+### Added
+
+- `LocalizedTextRole` (`Display=0` · `Title=1` · `Heading=2` · `Body=3` · `Button=4` · `Caption=5` · `Badge=6`)와 역할 정의 `LocalizedTextRoleStyle`(크기·`FontStyles`·줄 간격·자간)
+- `LocalizedTextStyleTable` — 역할 정의 목록 · `TryGetRoleStyle` · `SetRoleStyle`
+- `LocalizedTextTypographyBinding.UseRole` · `Role` — 켜면 역할 정의를 `TextUsage`보다 먼저 적용한다. 끄면 기존 동작 그대로다
+- 패키지 EditMode 테스트 asmdef `Monet5379.Core.Localization.Tests` (`Tests/Editor/`)
+
 ### Removed
 
 - repo `docs/` (Architecture · CorePromotion) — 설계 요약은 repo README, 변경 규칙은 AGENTS.md로 옮겼다
+
+### Notes
+
+- Git URL pin: `https://github.com/monet5379/unity-framework-core.git?path=/Packages/com.monet5379.framework-core#v0.3.8`
 
 ## [0.3.7] - 2026-11-09
 
