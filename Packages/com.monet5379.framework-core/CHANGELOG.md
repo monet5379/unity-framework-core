@@ -4,6 +4,21 @@
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-03
+
+### Removed
+
+- **Breaking:** 레거시 텍스트 용도(`TextUsage`) 경로를 지웠다. 텍스트 스타일은 역할(`UseRole` · `Role`)로만 정한다
+  - `LocalizedTextUsage` 열거형 · `LocalizedTextStyleEntry`
+  - `LocalizedTextStyleTable.TryGetStyle(LocalizedTextUsage, ...)` · 직렬화 필드 `_entries`
+  - `LocalizedTextTypographyBinding.TextUsage` · `TextUsageString` · `ValidateEnumStrings` · `AutoSetting`
+- `UseRole`이 꺼져 있으면 기본 크기와 `FontStyles.Normal`을 쓰고 줄 간격·자간을 건드리지 않는다. 0.3.8에서 `TextUsage`가 `None`일 때와 같다
+
+### Notes
+
+- 기존 프리팹·씬·테이블에 남은 `TextUsage` · `TextUsageString` · `_entries` 줄은 Unity가 무시하고 다음 저장 때 지운다. 0이 아닌 `TextUsage`를 쓰던 텍스트는 업그레이드 전에 `Role`로 옮겨야 크기·굵기가 유지된다
+- Git URL pin: `https://github.com/monet5379/unity-framework-core.git?path=/Packages/com.monet5379.framework-core#v0.4.0`
+
 ## [0.3.8] - 2026-12-03
 
 ### Added

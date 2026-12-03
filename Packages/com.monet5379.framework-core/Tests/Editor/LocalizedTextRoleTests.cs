@@ -94,22 +94,6 @@ namespace Monet5379.Tests
         }
 
         [Test]
-        public void Apply_WithRoleAndUsage_RoleWins()
-        {
-            _table.SetRoleStyle(Style(LocalizedTextRole.Caption, 14f, FontStyles.Normal, 0f, 0f));
-            var binding = new LocalizedTextTypographyBinding
-            {
-                UseRole = true,
-                Role = LocalizedTextRole.Caption,
-                TextUsage = LocalizedTextUsage.Title,
-            };
-
-            binding.Apply(_text, DefaultFontSize, 0f, _text);
-
-            Assert.That(_text.fontSize, Is.EqualTo(14f));
-        }
-
-        [Test]
         public void RoleValues_AreStableForSerialization()
         {
             Assert.That((int)LocalizedTextRole.Display, Is.EqualTo(0));

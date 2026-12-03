@@ -28,9 +28,7 @@ namespace Monet5379
 
         private void OnValidate()
         {
-            string hierarchyPath = this.GetHierarchyPath();
-            Font.ValidateEnumStrings(hierarchyPath);
-            Typography.ValidateEnumStrings(hierarchyPath);
+            Font.ValidateEnumStrings(this.GetHierarchyPath());
         }
 
         public override void AutoSetting()
@@ -42,7 +40,6 @@ namespace Monet5379
 
             Content.AutoSettingStringKey();
             Font.AutoSetting();
-            Typography.AutoSetting();
         }
     }
 }
