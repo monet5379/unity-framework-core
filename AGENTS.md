@@ -31,7 +31,8 @@ unity-framework-core/
     ├── Runtime/Event/         Monet5379.Core.Event
     ├── Runtime/Localization/  Monet5379.Core.Localization
     ├── Editor/Inspector/      Monet5379.Core.Inspector.Editor
-    └── Editor/Localization/   Monet5379.Core.Localization.Editor
+    ├── Editor/Localization/   Monet5379.Core.Localization.Editor
+    └── Tests/Editor/          Monet5379.Core.Localization.Tests (소비 프로젝트 testables로 실행)
 ```
 
 ## 문서

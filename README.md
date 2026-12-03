@@ -2,7 +2,7 @@
 
 > Unity 게임 여러 타이틀이 함께 쓰는 **에디터 확장 · 유틸리티 · 전역 이벤트 · 로컬라이즈 UI** UPM 패키지
 
-![Unity](https://img.shields.io/badge/Unity-6000.3%2B-black) ![version](https://img.shields.io/badge/version-0.3.7-blue) ![UPM](https://img.shields.io/badge/UPM-git%20URL-informational)
+![Unity](https://img.shields.io/badge/Unity-6000.3%2B-black) ![version](https://img.shields.io/badge/version-0.3.8-blue) ![UPM](https://img.shields.io/badge/UPM-git%20URL-informational)
 
 <!-- TODO: 인스펙터 [Button]·FoldoutGroup·ShowIf가 동작하는 GIF 1장 -->
 
@@ -78,7 +78,7 @@ Monet5379.Core.Localization.Editor Editor  [StringTableKey] 드롭다운
 **Package Manager → + → Install package from git URL**
 
 ```text
-https://github.com/monet5379/unity-framework-core.git?path=/Packages/com.monet5379.framework-core#v0.3.7
+https://github.com/monet5379/unity-framework-core.git?path=/Packages/com.monet5379.framework-core#v0.3.8
 ```
 
 함께 설치할 패키지(UPM git 패키지는 전이 의존을 자동으로 풀지 못한다): [`com.monet5379.conditional-log`](https://github.com/monet5379/unity-conditional-log) · [`com.monet5379.tmp-font-pipeline`](https://github.com/monet5379/unity-tmp-font)
