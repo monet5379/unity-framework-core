@@ -9,7 +9,7 @@ namespace Monet5379
     {
         public int CustomAdditionalFontSize;
 
-        /// <summary>켜면 <see cref="Role"/> 정의를 적용한다. 끄면 줄 간격·자간을 건드리지 않는다.</summary>
+        /// <summary>켜면 <see cref="Role"/> 정의를 적용한다. 끄면 스타일·줄 간격·자간을 건드리지 않는다.</summary>
         public bool UseRole;
 
         public LocalizedTextRole Role;
@@ -21,7 +21,6 @@ namespace Monet5379
                 return;
             }
 
-            FontStyles fontStyle = FontStyles.Normal;
             float fontSize = defaultFontSize;
 
             ILocalizationSource source = LocalizationContext.Source;
@@ -30,7 +29,7 @@ namespace Monet5379
                 && table != null
                 && table.TryGetRoleStyle(Role, out LocalizedTextRoleStyle roleStyle))
             {
-                fontStyle = roleStyle.FontStyle;
+                text.fontStyle = roleStyle.FontStyle;
                 if (roleStyle.FontSize > 0f)
                 {
                     fontSize = roleStyle.FontSize;
@@ -48,8 +47,6 @@ namespace Monet5379
             {
                 fontSize += CustomAdditionalFontSize;
             }
-
-            text.fontStyle = fontStyle;
 
             if (fontSize > 0f && text.fontSize != fontSize)
             {

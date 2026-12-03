@@ -10,6 +10,7 @@ namespace Monet5379.Tests
         private const float DefaultFontSize = 20f;
         private const float InitialLineSpacing = 3f;
         private const float InitialCharacterSpacing = 1f;
+        private const FontStyles InitialFontStyle = FontStyles.Italic;
 
         private ILocalizationSource _previousSource;
         private LocalizedTextStyleTable _table;
@@ -28,6 +29,7 @@ namespace Monet5379.Tests
             _text.fontSize = DefaultFontSize;
             _text.lineSpacing = InitialLineSpacing;
             _text.characterSpacing = InitialCharacterSpacing;
+            _text.fontStyle = InitialFontStyle;
         }
 
         [TearDown]
@@ -77,6 +79,7 @@ namespace Monet5379.Tests
             binding.Apply(_text, DefaultFontSize, 0f, _text);
 
             Assert.That(_text.fontSize, Is.EqualTo(DefaultFontSize));
+            Assert.That(_text.fontStyle, Is.EqualTo(InitialFontStyle));
             Assert.That(_text.lineSpacing, Is.EqualTo(InitialLineSpacing));
             Assert.That(_text.characterSpacing, Is.EqualTo(InitialCharacterSpacing));
         }
@@ -89,6 +92,7 @@ namespace Monet5379.Tests
             binding.Apply(_text, DefaultFontSize, 0f, _text);
 
             Assert.That(_text.fontSize, Is.EqualTo(DefaultFontSize));
+            Assert.That(_text.fontStyle, Is.EqualTo(InitialFontStyle));
             Assert.That(_text.lineSpacing, Is.EqualTo(InitialLineSpacing));
             Assert.That(_text.characterSpacing, Is.EqualTo(InitialCharacterSpacing));
         }

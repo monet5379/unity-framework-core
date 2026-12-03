@@ -4,6 +4,17 @@
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-04
+
+### Changed
+
+- **동작 변경:** `UseRole`이 꺼져 있거나 테이블에 그 역할 정의가 없으면 `FontStyles`를 건드리지 않는다. 0.4.0까지는 `FontStyles.Normal`로 덮었다. 이제 TMP 컴포넌트에 둔 스타일이 그대로 보인다
+
+### Notes
+
+- 역할 없이 TMP 컴포넌트에 Bold·Italic 등을 직렬화해 둔 텍스트는 업그레이드 후 그 스타일로 보인다. Normal이 의도였다면 컴포넌트 값을 Normal로 고치거나 역할을 붙인다
+- Git URL pin: `https://github.com/monet5379/unity-framework-core.git?path=/Packages/com.monet5379.framework-core#v0.4.1`
+
 ## [0.4.0] - 2026-12-03
 
 ### Removed
